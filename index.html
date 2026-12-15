@@ -12,7 +12,7 @@
 <div id="header">
     <div class="container">
         <nav>
-            <img src="images/vlogo.png" class="logo">
+            <img src="images/vlogo.png" class="logo" alt="Velmurugan logo">
             <ul id="sidemenu">
                 <li><a href="#header">Home</a></li>
                 <li><a href="#about">About</a></li>
@@ -34,7 +34,7 @@
     <div class="container">
         <div class="row">
             <div class="about-col-1">
-                <img src="images/me.jpg">
+                <img src="images/me.jpg" alt="Velmurugan V">
             </div>
             <div class="about-col-2">
                 <h1 class="sub-title">About Me</h1>
@@ -45,9 +45,9 @@
                      ensuring that every project I work on is both visually appealing and user-friendly.</p></h4>
                     </h6>
                 <div class="tab-titles">
-                    <p class="tab-links active-link" onclick="opentab('skills')">Skills</p>
-                    <p class="tab-links" onclick="opentab('experience')">Experience</p>
-                    <p class="tab-links" onclick="opentab('education')">Education</p>
+                    <p class="tab-links active-link" onclick="opentab('skills', event)">Skills</p>
+                    <p class="tab-links" onclick="opentab('experience', event)">Experience</p>
+                    <p class="tab-links" onclick="opentab('education', event)">Education</p>
                 </div>
                 <div class="tab-contents active-tab" id="skills">
                     <ul>
@@ -140,11 +140,11 @@
             <div class="contact-left">
                 <h1 class="sub-title">Contact Me</h1>
                 <!-- Gmail Link -->
-                <p>Mail:<i class="fas fa-envelope"></i> <a href="mailto:your-email@gmail.com">velmuruganvaradharaj@gmail.com</a></p>
+                <p>Mail:<i class="fas fa-envelope"></i> <a href="mailto:velmuruganvaradharaj@gmail.com">velmuruganvaradharaj@gmail.com</a></p>
                 <p>Contact:<i class="fas fa-phone"></i> +91-709274351</p>
-                <p>Github: <i class="fab fa-github"></i> <a href="https://github.com/Velmuruganvarahdaraj">https://github.com/Velmuruganvarahdaraj</a></p>
-                <p>LinkedIn: <i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/Velmuruganvarahdaraj">https://www.linkedin.com/in/Velmuruganvarahdaraj</a></p>
-                <a href="images/my-cv.pdf" download class="btn btn2">Download CV</a>
+                <p>Github: <i class="fab fa-github"></i> <a href="https://github.com/Velmuruganvaradharaj1122">https://github.com/Velmuruganvaradharaj1122</a></p>
+                <p>LinkedIn: <i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/velmuruganv11/">https://www.linkedin.com/in/velmuruganv11/</a></p>
+                <a href="images/My-cv.pdf" download class="btn btn2">Download CV</a>
             </div>
             <div class="contact-right">
                 <form name="submit-to-google-sheet">
@@ -153,7 +153,7 @@
                     <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
                     <button type="submit" class="btn btn2">Submit</button>
                 </form>
-                <span id="msg"></span>
+                <span id="msg" role="status" aria-live="polite"></span>
             </div>
         </div>
     </div>
@@ -169,11 +169,11 @@
     var tablinks = document.getElementsByClassName("tab-links");
     var tabcontents = document.getElementsByClassName("tab-contents");
 
-    function opentab(tabname){
-        for(tablink of tablinks){
+    function opentab(tabname, event){
+        for(const tablink of tablinks){
             tablink.classList.remove("active-link");
         }
-        for(tabcontent of tabcontents){
+        for(const tabcontent of tabcontents){
             tabcontent.classList.remove("active-tab");
         }
         event.currentTarget.classList.add("active-link");
@@ -204,13 +204,14 @@
       e.preventDefault()
       fetch(scriptURL, { method: 'POST', body: new FormData(form)})
         .then(response => {
-            msg.innerHTML = "Message sent successfully"
+            if (!response.ok) throw new Error("Submission failed");
+            msg.textContent = "Message sent successfully"
             setTimeout(function(){
                 msg.innerHTML = ""
             },5000)
             form.reset()
         })
-        .catch(error => console.error('Error!', error.message))
+        .catch(() => { msg.textContent = "Unable to send your message. Please try again or contact me by email."; })
     })
   </script>
 </body>
